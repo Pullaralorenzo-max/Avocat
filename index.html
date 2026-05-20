@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maître Justice - Cabinet d'Avocats</title>
+    <!-- Intégration de FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de couleur pour un thème juridique prestigieux */
+        :root {
+            --primary-color: #0f172a; /* Bleu nuit */
+            --secondary-color: #b45309; /* Or / Ambre */
+            --text-dark: #334155;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Sections Générales */
+        section {
+            padding: 100px 20px 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+        }
+
+        /* Accueil (Hero Section) */
+        #accueil {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), 
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            max-width: 100%;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #934006;
+        }
+
+        /* Qui sommes-nous ? */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Que faisons-nous ? */
+        #expertises {
+            background-color: var(--bg-light);
+            max-width: 100%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Frais et Honoraires */
+        .fees-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .fees-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .fees-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .fees-box h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .fees-box ul {
+            list-style-type: none;
+        }
+
+        .fees-box li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .fees-box li i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+
+        /* Tableau des exemples de tarifs */
+        .fees-table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .fees-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .fees-table th, .fees-table td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        .fees-table th {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .fees-table tr:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        .fees-table tr:hover {
+            background-color: #e2e8f0;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* Contact & RDV */
+        #contact {
+            background-color: var(--bg-light);
+            max-width: 100%;
+        }
+
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .about-container, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#accueil" class="logo"><i class="fa-solid fa-gavel"></i> Maître <span>Justice</span></a>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#qui-sommes-nous">Qui sommes-nous ?</a></li>
+                <li><a href="#expertises">Que faisons-nous ?</a></li>
+                <li><a href="#honoraires">Honoraires</a></li>
+                <li><a href="#contact">Contact & RDV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section Accueil -->
+    <section id="accueil">
+        <div class="hero-content">
+            <h1>Défendre vos droits, Protéger votre liberté</h1>
+            <p>Cabinet d'avocats rigoureux et engagé, à vos côtés pour vous conseiller et vous défendre devant toutes les juridictions.</p>
+            <a href="#contact" class="btn">Prendre Rendez-vous</a>
+        </div>
+    </section>
+
+    <!-- Section Qui sommes-nous -->
+    <section id="qui-sommes-nous">
+        <h2 class="section-title">Qui sommes-nous ?</h2>
+        <div class="about-container">
+            <div>
+                <h3>Un cabinet d'excellence à votre écoute</h3>
+                <p>Fondé sur des valeurs de transparence, de rigueur et d'humanité, notre cabinet met son expertise juridique au service des particuliers et des entreprises.</p>
+                <br>
+                <p>Inspirés par les grands principes du droit et le symbole universel de la liberté, nous mettons un point d'honneur à offrir une défense sur mesure, percutante et accessible pour chacun de nos clients.</p>
+            </div>
+            <div>
+                <!-- Image de la statue de la liberté orientée justice/droit -->
+                <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=600" alt="Statue de la liberté et symbole du droit" class="about-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Que faisons-nous ? -->
+    <section id="expertises">
+        <h2 class="section-title">Que faisons-nous ?</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Droit Civil & Contrats</h3>
+                <p>Assistance dans la rédaction de vos contrats, litiges de voisinage, baux d'habitation et droit de la responsabilité civile.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-handcuffs"></i>
+                <h3>Droit Pénal</h3>
+                <p>Défense de vos libertés fondamentales à tous les stades de la procédure pénale (garde à vue, tribunal correctionnel, assises).</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Droit de la Famille</h3>
+                <p>Accompagnement dans les procédures de divorce, séparation, garde d'enfants, pension alimentaire et successions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Frais et Honoraires -->
+    <section id="honoraires">
+        <h2 class="section-title">Frais et Honoraires</h2>
+        <div class="fees-container">
+            <div class="fees-text">
+                <h3>Une tarification claire et transparente</h3>
+                <p>La question des honoraires est abordée dès notre premier rendez-vous de manière transparente. Une convention d'honoraires écrite sera systématiquement régularisée afin de fixer précisément les modalités de facturation.</p>
+                <br>
+                <p>Selon la nature de l'affaire, plusieurs modes de facturation peuvent être envisagés : l'honoraire au temps passé (taux horaire moyen de 200€ HT / heure selon la complexité), l'honoraire forfaitaire, ou l'honoraire complémentaire de résultat.</p>
+            </div>
+            <div class="fees-box">
+                <h3>Nos Engagements</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> <strong>Premier RDV d'orientation :</strong> Fixé forfaitairement.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Aide juridictionnelle :</strong> Acceptée selon le dossier.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Protection Juridique :</strong> Prise en charge possible par votre assurance.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- AJOUT : Exemples de tarifs sous forme de tableau -->
+        <h3>Exemples de prestations et forfaits indicatifs</h3>
+        <p style="margin-bottom: 15px; font-size: 14px; color: #64748b;">* Les tarifs ci-dessous sont donnés à titre indicatif et HT. Ils peuvent évoluer selon la complexité de l'affaire.</p>
+        
+        <div class="fees-table-container">
+            <table class="fees-table">
+                <thead>
+                    <tr>
+                        <th>Prestation / Procédure</th>
+                        <th>Type de facturation</th>
+                        <th>Tarif indicatif (HT)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Première consultation en cabinet (1h)</td>
+                        <td>Forfait unique</td>
+                        <td class="price-tag">150 €</td>
+                    </tr>
+                    <tr>
+                        <td>Procédure de divorce par consentement mutuel (amiable)</td>
+                        <td>Forfait global</td>
+                        <td class="price-tag">à partir de 1 200 €</td>
+                    </tr>
+                    <tr>
+                        <td>Audition / Assistance devant le Tribunal Correctionnel</td>
+                        <td>Forfait par audience</td>
+                        <td class="price-tag">à partir de 800 €</td>
+                    </tr>
+                    <tr>
+                        <td>Rédaction de contrat ou protocole d'accord standard</td>
+                        <td>Au temps passé / Forfait</td>
+                        <td class="price-tag">500 €</td>
+                    </tr>
+                    <tr>
+                        <td>Litige locatif ou civil de proximité</td>
+                        <td>Forfait de procédure</td>
+                        <td class="price-tag">à partir de 900 €</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Section Contact et Prise de RDV (Formspree) -->
+    <section id="contact">
+        <h2 class="section-title">Contact & Prise de rendez-vous</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Coordonnées du cabinet</h3>
+                <p>N'hésitez pas à nous contacter pour toute demande de renseignements ou pour planifier une consultation.</p>
+                <br>
+                <p><i class="fa-solid fa-location-dot"></i> 12 Avenue du Palais de Justice, 75001 Paris</p>
+                <p><i class="fa-solid fa-phone"></i> 01 23 45 67 89</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@maitrejustice-avocat.fr</p>
+                <p><i class="fa-solid fa-clock"></i> Lundi au Vendredi : 9h00 - 19h00</p>
+            </div>
+            
+            <!-- FORMULAIRE FORMSPREE -->
+            <div class="contact-form">
+                <!-- IMPORTANT : Remplacez VOTRE_IDENTIFIANT_FORMSPREE par votre code Formspree -->
+                <form action="https://formspree.io/f/mvzyzlrj" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nom et Prénom</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Adresse Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="motif">Motif de consultation</label>
+                        <select id="motif" name="motif">
+                            <option value="droit-civil">Droit Civil & Contrats</option>
+                            <option value="droit-penal">Droit Pénal</option>
+                            <option value="droit-famille">Droit de la Famille</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre message / Disponibilités pour un RDV</label>
+                        <textarea id="message" name="message" required placeholder="Expliquez brièvement votre situation..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="border: none; width: 100%; cursor: pointer;">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Maître Justice Cabinet d'Avocats. Tous droits réservés. | Mentions Légales</p>
+    </footer>
+
+</body>
+</html>
